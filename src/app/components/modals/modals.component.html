@@ -51,7 +51,7 @@
           @if(sp.type==='station'){<p class="rent-lines">Loyer : 25/50/100/200 selon gares.</p>}
           @if(sp.type==='utility'){<p class="rent-lines">Loyer : 4× ou 10× les dés.</p>}
           <p class="muted">Propriétaire : {{ownerName(sp.id)}}</p>
-          @if (myTurn() && ownerOf(sp.id)?.owner === cur().id) {
+          @if (myTurn() && ownerOf(sp.id).owner === cur().id) {
             <div class="prop-actions">
               @if(canBuild(sp.id)){<button class="small" (click)="build(sp.id)">Construire ({{sp.houseCost}}{{s().config.currency}})</button>}
               @if(canSell(sp.id)){<button class="small secondary" (click)="sell(sp.id)">Vendre maison</button>}
