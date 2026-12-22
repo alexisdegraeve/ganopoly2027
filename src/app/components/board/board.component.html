@@ -1,28 +1,37 @@
-<div class="board">
-  @for (sp of state().board; track sp.id) {
-    <div class="space" [ngClass]="sp.type" [class.selected]="selected()?.id===sp.id" [ngStyle]="spaceStyle(sp.id)" (click)="selectSpace.emit(sp)">
-      <div class="band" [style.background]="groupColor(sp.group)"></div>
-      <div class="sp-name">{{sp.name}}</div>
-      @if (sp.price) { <div class="sp-price">{{sp.price}}{{state().config.currency}}</div> }
-      @if (sp.amount) { <div class="sp-price">-{{sp.amount}}{{state().config.currency}}</div> }
-      @if (icon(sp)) { <div class="sp-icon">{{icon(sp)}}</div> }
-      <div class="owner-bar" [style.background]="ownerColor(sp.id)"></div>
-      @if (housesText(sp.id)) { <div class="houses">{{housesText(sp.id)}}</div> }
-      <div class="tokens-here">
-        @for (p of playersOn(sp.id); track p.id) { <span class="tok" [style.borderColor]="p.color" [title]="p.name">{{p.token}}</span> }
+<div class="board-toolbar panel">
+  <span class="zoom-label">🔍 Loupe</span>
+  <button class="small secondary" (click)="zoomOut()">−</button>
+  <input type="range" min="0.6" max="1.8" step="0.1" [value]="zoom()" (input)="zoom.set(+$any($event.target).value)" />
+  <button class="small secondary" (click)="zoomIn()">+</button>
+  <button class="small secondary" (click)="resetZoom()">{{ (zoom()*100).toFixed(0) }}%</button>
+</div>
+<div class="board-viewport">
+  <div class="board" [style.zoom]="zoom()">
+    @for (sp of state().board; track sp.id) {
+      <div class="space" [ngClass]="sp.type" [class.selected]="selected()?.id===sp.id" [ngStyle]="spaceStyle(sp.id)" (click)="selectSpace.emit(sp)">
+        <div class="band" [style.background]="groupColor(sp.group)"></div>
+        <div class="sp-name">{{sp.name}}</div>
+        @if (sp.price) { <div class="sp-price">{{sp.price}}{{state().config.currency}}</div> }
+        @if (sp.amount) { <div class="sp-price">-{{sp.amount}}{{state().config.currency}}</div> }
+        @if (icon(sp)) { <div class="sp-icon">{{icon(sp)}}</div> }
+        <div class="owner-bar" [style.background]="ownerColor(sp.id)"></div>
+        @if (housesText(sp.id)) { <div class="houses">{{housesText(sp.id)}}</div> }
+        <div class="tokens-here">
+          @for (p of playersOn(sp.id); track p.id) { <span class="tok" [style.borderColor]="p.color" [title]="p.name">{{p.token}}</span> }
+        </div>
       </div>
-    </div>
-  }
-  <div class="center">
-    <div class="center-card">
-      <div class="center-logo"><img class="center-logo-img" src="assets/babar-head.svg" alt="" /> GANOPOLY</div>
-      <div class="center-sub">Monopoly Belgique</div>
-      <app-dice [dice]="state().dice" />
-      <div class="center-msg">{{statusText()}}</div>
-      <div class="piles"><div class="pile chance">Chance</div><div class="pile comm">Caisse</div></div>
-      @if (state().lastCard; as c) {
-        <div class="card-pop"><div class="card-pop-title">{{c.title}}</div><div>{{c.text}}</div></div>
-      }
+    }
+    <div class="center">
+      <div class="center-card">
+        <div class="center-logo"><img class="center-logo-img" src="assets/babar-head.svg" alt="" /> GANOPOLY</div>
+        <div class="center-sub">Monopoly Belgique</div>
+        <app-dice [dice]="state().dice" />
+        <div class="center-msg">{{statusText()}}</div>
+        <div class="piles"><div class="pile chance">Chance</div><div class="pile comm">Caisse</div></div>
+        @if (state().lastCard; as c) {
+          <div class="card-pop"><div class="card-pop-title">{{c.title}}</div><div>{{c.text}}</div></div>
+        }
+      </div>
     </div>
   </div>
 </div>

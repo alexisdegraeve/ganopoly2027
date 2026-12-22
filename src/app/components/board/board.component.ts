@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import type { GameState, Tile } from '../../models/game.models';
 import { DiceComponent } from '../dice/dice.component';
@@ -14,6 +14,10 @@ export class BoardComponent {
   state = input.required<GameState>();
   selected = input<Tile | null>(null);
   selectSpace = output<Tile>();
+  zoom = signal(1);
+  zoomIn(){ this.zoom.set(Math.min(1.8, +(this.zoom()+0.1).toFixed(2))); }
+  zoomOut(){ this.zoom.set(Math.max(0.6, +(this.zoom()-0.1).toFixed(2))); }
+  resetZoom(){ this.zoom.set(1); }
 
   gridPos(id: number) {
     if (id <= 10) return { r: 11, c: 11 - id };
