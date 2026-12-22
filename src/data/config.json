@@ -1,0 +1,10 @@
+{
+  "currency": "€",
+  "startMoney": 1500,
+  "goAmount": 200,
+  "jailFine": 50,
+  "maxHouses": 4,
+  "playerColors": ["#D97D54", "#5B7C99", "#7FA67C", "#E5B95C"],
+  "tokens": ["🐘", "🪷", "🧇", "🚋", "🍟", "👑"],
+  "tokenNames": ["Ganesh", "Fleur de lotus", "Gaufre", "Tramway", "Frite", "Couronne"]
+}

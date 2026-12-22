@@ -1,0 +1,14 @@
+[
+  {"id":"ch1","title":"Chance","text":"Avancez jusqu'au Départ. Recevez 200€.","action":"move","to":0,"collectGo":true},
+  {"id":"ch2","title":"Chance","text":"Rendez-vous à la Grand-Place.","action":"move","to":37},
+  {"id":"ch3","title":"Chance","text":"Rendez-vous à l'Avenue Louise.","action":"move","to":11},
+  {"id":"ch4","title":"Chance","text":"Amende pour excès de vitesse : payez 15€.","action":"pay","amount":15},
+  {"id":"ch5","title":"Chance","text":"La banque vous verse un dividende de 50€.","action":"collect","amount":50},
+  {"id":"ch6","title":"Chance","text":"Sortez de prison gratuitement. Cette carte peut être conservée.","action":"jailfree"},
+  {"id":"ch7","title":"Chance","text":"Allez en prison. Ne passez pas par le Départ.","action":"gotojail"},
+  {"id":"ch8","title":"Chance","text":"Reculez de 3 cases.","action":"back","steps":3},
+  {"id":"ch9","title":"Chance","text":"Faites des réparations : 25€ par maison, 100€ par hôtel.","action":"repairs","perHouse":25,"perHotel":100},
+  {"id":"ch10","title":"Chance","text":"Allez à la Gare du Midi. Si vous passez par le Départ, recevez 200€.","action":"move","to":25,"collectGo":true},
+  {"id":"ch11","title":"Chance","text":"Payez les frais de scolarité : 150€.","action":"pay","amount":150},
+  {"id":"ch12","title":"Chance","text":"Votre immeuble rapporte. Recevez 150€.","action":"collect","amount":150}
+]

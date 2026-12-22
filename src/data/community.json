@@ -1,0 +1,14 @@
+[
+  {"id":"cc1","title":"Caisse de Communauté","text":"Erreur de la banque en votre faveur. Recevez 200€.","action":"collect","amount":200},
+  {"id":"cc2","title":"Caisse de Communauté","text":"Payez la note du médecin : 50€.","action":"pay","amount":50},
+  {"id":"cc3","title":"Caisse de Communauté","text":"Sortez de prison gratuitement. Cette carte peut être conservée.","action":"jailfree"},
+  {"id":"cc4","title":"Caisse de Communauté","text":"Allez en prison. Ne passez pas par le Départ.","action":"gotojail"},
+  {"id":"cc5","title":"Caisse de Communauté","text":"C'est votre anniversaire. Chaque joueur vous donne 10€.","action":"collectFromEach","amount":10},
+  {"id":"cc6","title":"Caisse de Communauté","text":"Remboursement d'impôts. Recevez 20€.","action":"collect","amount":20},
+  {"id":"cc7","title":"Caisse de Communauté","text":"Frais d'hospitalisation. Payez 100€.","action":"pay","amount":100},
+  {"id":"cc8","title":"Caisse de Communauté","text":"Vous héritez de 100€.","action":"collect","amount":100},
+  {"id":"cc9","title":"Caisse de Communauté","text":"Vente de stock. Recevez 50€.","action":"collect","amount":50},
+  {"id":"cc10","title":"Caisse de Communauté","text":"Payez votre cotisation d'assurance : 50€.","action":"pay","amount":50},
+  {"id":"cc11","title":"Caisse de Communauté","text":"Avancez jusqu'au Départ. Recevez 200€.","action":"move","to":0,"collectGo":true},
+  {"id":"cc12","title":"Caisse de Communauté","text":"Fonds de vacances. Recevez 100€.","action":"collect","amount":100}
+]
