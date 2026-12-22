@@ -1,0 +1,47 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140">
+  <defs>
+    <style>
+      .skin{fill:#b7c7cf;stroke:#5a4a42;stroke-width:2.2;stroke-linejoin:round}
+      .inner{fill:#d8c2bf;stroke:#5a4a42;stroke-width:1.8}
+      .line{fill:none;stroke:#5a4a42;stroke-width:2;stroke-linecap:round}
+      .jacket{fill:#5f8f63;stroke:#4a3f39;stroke-width:2.2;stroke-linejoin:round}
+      .shirt{fill:#fff8ef;stroke:#4a3f39;stroke-width:1.8}
+      .bow{fill:#d97d54;stroke:#4a3f39;stroke-width:1.5}
+      .crown{fill:#e5b95c;stroke:#6a5430;stroke-width:1.8;stroke-linejoin:round}
+    </style>
+  </defs>
+  <!-- ears -->
+  <ellipse class="skin" cx="24" cy="52" rx="20" ry="26"/>
+  <ellipse class="inner" cx="26" cy="54" rx="12" ry="17"/>
+  <ellipse class="skin" cx="96" cy="52" rx="20" ry="26"/>
+  <ellipse class="inner" cx="94" cy="54" rx="12" ry="17"/>
+  <!-- crown -->
+  <path class="crown" d="M42 18 L48 6 L60 16 L72 6 L78 18 Z"/>
+  <circle cx="48" cy="8" r="2" fill="#d97d54" stroke="#6a5430" stroke-width="1"/>
+  <circle cx="60" cy="17" r="2" fill="#7FA67C" stroke="#6a5430" stroke-width="1"/>
+  <circle cx="72" cy="8" r="2" fill="#d97d54" stroke="#6a5430" stroke-width="1"/>
+  <!-- head -->
+  <ellipse class="skin" cx="60" cy="54" rx="34" ry="34"/>
+  <!-- eyes -->
+  <circle cx="49" cy="48" r="3.2" fill="#3b2f2a"/>
+  <circle cx="71" cy="48" r="3.2" fill="#3b2f2a"/>
+  <circle cx="50.2" cy="46.8" r="1" fill="#fff"/>
+  <circle cx="72.2" cy="46.8" r="1" fill="#fff"/>
+  <!-- brows -->
+  <path class="line" d="M43 40 Q49 36 55 39"/>
+  <path class="line" d="M65 39 Q71 36 77 40"/>
+  <!-- trunk -->
+  <path class="skin" d="M52 58 C50 68 48 78 52 90 C55 98 66 100 72 94 C76 90 74 84 69 84 C66 84 64 87 65 90" />
+  <path class="line" d="M56 72 L64 72"/>
+  <path class="line" d="M55 78 L64 78"/>
+  <!-- smile -->
+  <path class="line" d="M58 64 Q62 68 67 64"/>
+  <!-- jacket / collar like Babar -->
+  <path class="jacket" d="M20 132 C20 108 36 96 52 92 L60 104 L68 92 C84 96 100 108 100 132 Z"/>
+  <path class="shirt" d="M52 92 L60 112 L68 92 L60 104 Z"/>
+  <path class="bow" d="M60 104 L53 99 L53 109 Z"/>
+  <path class="bow" d="M60 104 L67 99 L67 109 Z"/>
+  <circle cx="60" cy="104" r="2.2" fill="#e5b95c" stroke="#4a3f39" stroke-width="1"/>
+  <path class="line" d="M38 118 L42 132" />
+  <path class="line" d="M82 118 L78 132" />
+</svg>

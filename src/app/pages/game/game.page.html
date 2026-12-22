@@ -1,7 +1,7 @@
 @if (!engine.state()) {
   <div class="home">
     <div class="hero panel">
-      <div class="mascot">🐘</div>
+      <img class="mascot-img" src="assets/babar-head.svg" alt="Ganesh Babar" />
       <p class="eyebrow">Le Monopoly Belgique tout doux</p>
       <h1 class="logo">GANOPOLY</h1>
       <p class="tagline">Promène-toi en Belgique avec Ganesh, achète des rues et construis avec sagesse.</p>
@@ -41,7 +41,7 @@
   <div class="over">
     <div class="panel over-card">
       <div class="confetti">🎉 🌸 🎊 🌸 🎉</div>
-      <div class="mascot">🐘</div>
+      <img class="mascot-img" src="assets/babar-head.svg" alt="Ganesh Babar" />
       <h1>{{ winner() ? (winner()!.name + ' a gagné !') : 'Partie terminée' }}</h1>
       <p class="muted">{{ winner() ? 'Bravo ! Ganesh est fier de toi.' : 'Belle partie !' }}</p>
       <div class="standings">
@@ -55,7 +55,7 @@
 } @else {
   <div class="game">
     <header class="topbar">
-      <div class="brand" (click)="goHome()"><span class="brand-icon">🐘</span><span class="brand-name">GANOPOLY</span></div>
+      <div class="brand" (click)="goHome()"><img class="brand-icon-img" src="assets/babar-head.svg" alt="" /><span class="brand-name">GANOPOLY</span></div>
       <div class="turn-indicator"><span class="dot" [style.background]="engine.current()?.color"></span><strong>{{engine.current()?.name}}</strong></div>
       <button class="secondary small" (click)="goHome()">Quitter</button>
     </header>

@@ -11,7 +11,8 @@
 .tok{font-size:.85rem;background:#fffaf1;border-radius:50%;border:2px solid #ccc;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center}
 .center{grid-column:2/11;grid-row:2/11;background:#f6efe2;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:16px;border:2px dashed #d8cabb}
 .center-card{text-align:center;max-width:420px}
-.center-logo{font-family:'Baloo 2',cursive;font-size:2.4rem;color:#5a3d2e}
+.center-logo{font-family:'Baloo 2',cursive;font-size:2.4rem;color:#5a3d2e;display:flex;align-items:center;justify-content:center;gap:10px}
+.center-logo-img{width:56px;height:66px}
 .center-sub{color:var(--ink-soft);margin-bottom:10px}
 .center-msg{margin:10px 0;font-weight:700;color:#5a3d2e;min-height:2.4em}
 .piles{display:flex;gap:12px;justify-content:center;margin:10px 0}
