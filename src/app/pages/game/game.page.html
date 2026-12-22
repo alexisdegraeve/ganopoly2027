@@ -1,0 +1,70 @@
+@if (!engine.state()) {
+  <div class="home">
+    <div class="hero panel">
+      <div class="mascot">🐘</div>
+      <p class="eyebrow">Le Monopoly Belgique tout doux</p>
+      <h1 class="logo">GANOPOLY</h1>
+      <p class="tagline">Promène-toi en Belgique avec Ganesh, achète des rues et construis avec sagesse.</p>
+      <div class="modes">
+        <button [class.secondary]="mode()!=='local'" (click)="setMode('local')">Pass & Play (2-4)</button>
+        <button [class.secondary]="mode()!=='ai'" (click)="setMode('ai')">Solo vs IA</button>
+      </div>
+      <div class="count-row">
+        <label>Joueurs :
+          <select [ngModel]="count()" (ngModelChange)="setCount($event)">
+            <option [ngValue]="2">2</option><option [ngValue]="3">3</option><option [ngValue]="4">4</option>
+          </select>
+        </label>
+        @if (mode()==='ai') { <span class="muted">Toi + {{count()-1}} ordinateur(s)</span> }
+      </div>
+      <div class="players">
+        @for (s of slots(); track s.i) {
+          <div class="player-card">
+            <div class="player-card-head">
+              <span class="avatar">{{s.token}}</span>
+              <strong>{{s.label}}</strong>
+              @if (s.isAI) { <span class="pill">IA</span> }
+            </div>
+            <input [ngModel]="names()[s.i]" (ngModelChange)="setName(s.i,$event)" maxlength="18" />
+            <div class="token-picks">
+              @for (t of tokens; track t; let ti=$index) {
+                <button class="token-btn" [class.picked]="chosen()[s.i]===ti" (click)="pickToken(s.i,ti)" [title]="tokenNames[ti]">{{t}}</button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+      <button class="play-btn" (click)="start()">🎲 Jouer</button>
+    </div>
+  </div>
+} @else if (engine.state()!.phase === 'gameover') {
+  <div class="over">
+    <div class="panel over-card">
+      <div class="confetti">🎉 🌸 🎊 🌸 🎉</div>
+      <div class="mascot">🐘</div>
+      <h1>{{ winner() ? (winner()!.name + ' a gagné !') : 'Partie terminée' }}</h1>
+      <p class="muted">{{ winner() ? 'Bravo ! Ganesh est fier de toi.' : 'Belle partie !' }}</p>
+      <div class="standings">
+        @for (p of engine.state()!.players; track p.id) {
+          <div class="row"><span class="tok">{{p.token}}</span><span class="name">{{p.name}}</span><span class="money" [class.broke]="p.bankrupt">{{p.bankrupt ? 'Faillite' : p.money + ' ' + engine.state()!.config.currency}}</span></div>
+        }
+      </div>
+      <div class="actions"><button (click)="replay()">Rejouer</button><button class="secondary" (click)="goHome()">Accueil</button></div>
+    </div>
+  </div>
+} @else {
+  <div class="game">
+    <header class="topbar">
+      <div class="brand" (click)="goHome()"><span class="brand-icon">🐘</span><span class="brand-name">GANOPOLY</span></div>
+      <div class="turn-indicator"><span class="dot" [style.background]="engine.current()?.color"></span><strong>{{engine.current()?.name}}</strong></div>
+      <button class="secondary small" (click)="goHome()">Quitter</button>
+    </header>
+    <div class="layout">
+      <app-player-hud [state]="engine.state()!" />
+      <main class="board-wrap">
+        <app-board [state]="engine.state()!" [selected]="selectedSpace()" (selectSpace)="selectSpace($event)" />
+      </main>
+      <app-modals [state]="engine.state()!" [selected]="selectedSpace()" (action)="onAction()"></app-modals>
+    </div>
+  </div>
+}

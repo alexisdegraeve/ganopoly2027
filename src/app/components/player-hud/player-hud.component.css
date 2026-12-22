@@ -1,0 +1,9 @@
+.side{display:flex;flex-direction:column;gap:12px}
+h3{margin:0 0 10px;font-size:1.05rem;color:#5a3d2e}
+.p-row{display:flex;align-items:center;gap:8px;padding:8px 6px;border-radius:10px;border:1px solid transparent}
+.p-row.active{background:#f6efe2;border-color:var(--gold)} .p-row.bankrupt{opacity:.45;text-decoration:line-through}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid rgba(0,0,0,.15)}
+.p-token{font-size:1.3rem}.p-info{flex:1;min-width:0}.p-name{font-weight:700;font-size:.92rem}
+.p-money{color:var(--sage);font-weight:700}.p-props{font-size:.8rem}
+.log{list-style:none;padding:0;margin:0;max-height:260px;overflow:auto;font-size:.82rem}
+.log li{padding:5px 0;border-bottom:1px dashed #eadfce}.log li.bad{color:#b05a4a}.log li.good{color:#5e7f5b}.log li.card{color:#6a5a86}

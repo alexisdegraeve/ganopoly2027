@@ -1,0 +1,13 @@
+.side{display:flex;flex-direction:column;gap:12px}
+h3{margin:0 0 10px;font-size:1.05rem;color:#5a3d2e}
+.actions{display:flex;flex-direction:column;gap:8px}
+.buy-box{background:#f6efe2;padding:8px;border-radius:8px}
+.bid-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.prop-card{border:2px solid #d8cabb;border-radius:10px;overflow:hidden;background:#fffaf5}
+.prop-band{padding:10px;color:#fff;font-weight:800;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.prop-body{padding:10px;font-size:.9rem}.prop-body p{margin:0 0 8px}
+.rent-lines{font-size:.8rem;color:var(--ink-soft);line-height:1.5}
+.prop-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.trade-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.trade-cols select,.trade-cols input{width:100%;margin-top:4px}
+label{display:block;margin-bottom:6px;font-size:.85rem}

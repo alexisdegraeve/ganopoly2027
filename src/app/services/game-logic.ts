@@ -1,8 +1,8 @@
-﻿import boardData from '../data/board.json';
-import chanceData from '../data/chance.json';
-import communityData from '../data/community.json';
-import configData from '../data/config.json';
-import type { GameState, Player, Space, Card, Ownership, AuctionState, TradeOffer, LogEntry } from '../types';
+import boardData from '../../assets/board.json';
+import chanceData from '../../assets/chance.json';
+import communityData from '../../assets/community.json';
+import configData from '../../assets/config.json';
+import type { GameState, Player, Space, Card, Ownership, AuctionState, TradeOffer, LogEntry } from '../models/game.models';
 import { rollDice, isDouble, calcRent, canBuild, canSellHouse, mortgageValue, unmortgageCost, ownsMonopoly } from './rules';
 
 const board = boardData as Space[];

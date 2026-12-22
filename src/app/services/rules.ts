@@ -1,4 +1,4 @@
-﻿import type { Space, GameState, Ownership, Player } from '../types';
+import type { Space, GameState, Ownership, Player } from '../models/game.models';
 
 export function rollDice(rng = Math.random): [number, number] {
   return [1 + Math.floor(rng() * 6), 1 + Math.floor(rng() * 6)];

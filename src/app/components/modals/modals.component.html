@@ -1,0 +1,96 @@
+<div class="side">
+  <div class="panel">
+    <h3>Actions</h3>
+    <div class="actions">
+      @if (myTurn()) {
+        @if (s().phase==='roll') { <button (click)="roll()">🎲 Lancer les dés</button> }
+        @if (s().phase==='jail') {
+          <button (click)="roll()">🎲 Tenter un double</button>
+          <button class="secondary" (click)="payJail()" [disabled]="cur().money < s().config.jailFine">Payer {{s().config.jailFine}}{{s().config.currency}}</button>
+          <button class="secondary" (click)="useCard()" [disabled]="cur().jailCards<=0">Carte prison ({{cur().jailCards}})</button>
+        }
+        @if (s().phase==='buy') {
+          <div class="buy-box"><strong>{{currentSpace().name}}</strong> — {{currentSpace().price}}{{s().config.currency}}</div>
+          <button (click)="buy()" [disabled]="!canBuyNow()">Acheter</button>
+          <button class="secondary" (click)="decline()">Refuser (enchère)</button>
+        }
+        @if (s().phase==='endturn') { <button (click)="endTurn()">Fin du tour</button> }
+        <button class="secondary small" (click)="showTrade.set(!showTrade())">Échanger</button>
+        <button class="danger small" (click)="bankrupt()">Abandonner</button>
+      } @else {
+        <div class="muted">@if(cur().isAI){🤖 {{cur().name}} réfléchit...} @else {En attente...}</div>
+      }
+    </div>
+  </div>
+
+  @if (auction(); as a) {
+    <div class="panel">
+      <h3>Enchère</h3>
+      <p><strong>{{auctionSpace()?.name}}</strong></p>
+      <p class="muted">Meilleure offre : {{a.highest}}{{s().config.currency}} @if(a.highestBidder!==null){ ({{s().players[a.highestBidder].name}}) }</p>
+      <p>Tour : <strong>{{auctionBidder()?.name}}</strong></p>
+      @if (auctionIsMine()) {
+        <div class="bid-row">
+          <input type="number" [ngModel]="bidAmount()" (ngModelChange)="bidAmount.set($event)" [min]="a.highest+1" style="width:100px" />
+          <button class="small" (click)="syncBid()">Min</button>
+          <button class="small" (click)="doBid()">Miser</button>
+          <button class="secondary small" (click)="doPass()">Passer</button>
+        </div>
+      } @else { <div class="muted">L'IA fait son choix...</div> }
+    </div>
+  }
+
+  @if (selected(); as sp) {
+    <div class="panel">
+      <h3>Propriété</h3>
+      <div class="prop-card">
+        <div class="prop-band" [style.background]="groupColor(sp.group)">{{sp.name}}</div>
+        <div class="prop-body">
+          @if(sp.price){<p>Prix : <strong>{{sp.price}}{{s().config.currency}}</strong></p>}
+          @if(sp.rent && sp.type==='property'){<p class="rent-lines">Loyer: {{sp.rent[0]}} / {{sp.rent[1]}} / {{sp.rent[2]}} / {{sp.rent[3]}} / {{sp.rent[4]}} / Hôtel {{sp.rent[5]}}</p>}
+          @if(sp.type==='station'){<p class="rent-lines">Loyer : 25/50/100/200 selon gares.</p>}
+          @if(sp.type==='utility'){<p class="rent-lines">Loyer : 4× ou 10× les dés.</p>}
+          <p class="muted">Propriétaire : {{ownerName(sp.id)}}</p>
+          @if (myTurn() && ownerOf(sp.id)?.owner === cur().id) {
+            <div class="prop-actions">
+              @if(canBuild(sp.id)){<button class="small" (click)="build(sp.id)">Construire ({{sp.houseCost}}{{s().config.currency}})</button>}
+              @if(canSell(sp.id)){<button class="small secondary" (click)="sell(sp.id)">Vendre maison</button>}
+              @if(canMortgage(sp)){<button class="small secondary" (click)="mort(sp.id)">Hypothéquer (+{{mortVal(sp)}})</button>}
+              @if(canUnmortgage(sp)){<button class="small secondary" (click)="unmort(sp.id)">Lever ({{unmortCost(sp)}})</button>}
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (showTrade() && myTurn()) {
+    <div class="panel">
+      <h3>Échange</h3>
+      <label>Avec
+        <select [ngModel]="tradeTo()" (ngModelChange)="tradeTo.set(+$event)">
+          @for(p of others(); track p.id){ <option [ngValue]="p.id">{{p.name}}</option> }
+        </select>
+      </label>
+      <div class="trade-cols">
+        <div>
+          <div class="muted">Tu donnes</div>
+          <input type="number" min="0" [ngModel]="tradeMoneyFrom()" (ngModelChange)="tradeMoneyFrom.set(+$event)" />
+          <select [ngModel]="tradePropFrom()" (ngModelChange)="tradePropFrom.set($event==='null'?null:+$event)">
+            <option [ngValue]="null">— aucune —</option>
+            @for(sp of tradableProps(cur().id); track sp.id){ <option [ngValue]="sp.id">{{sp.name}}</option> }
+          </select>
+        </div>
+        <div>
+          <div class="muted">Tu reçois</div>
+          <input type="number" min="0" [ngModel]="tradeMoneyTo()" (ngModelChange)="tradeMoneyTo.set(+$event)" />
+          <select [ngModel]="tradePropTo()" (ngModelChange)="tradePropTo.set($event==='null'?null:+$event)">
+            <option [ngValue]="null">— aucune —</option>
+            @for(sp of tradableProps(tradeTo()); track sp.id){ <option [ngValue]="sp.id">{{sp.name}}</option> }
+          </select>
+        </div>
+      </div>
+      <button class="small" (click)="doTrade()">Proposer (auto-accepté)</button>
+    </div>
+  }
+</div>

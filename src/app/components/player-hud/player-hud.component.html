@@ -1,0 +1,24 @@
+<div class="side">
+  <div class="panel">
+    <h3>Joueurs</h3>
+    @for (p of state().players; track p.id) {
+      <div class="p-row" [class.active]="p.id===state().current" [class.bankrupt]="p.bankrupt">
+        <span class="dot" [style.background]="p.color"></span>
+        <span class="p-token">{{p.token}}</span>
+        <div class="p-info">
+          <div class="p-name">{{p.name}} @if(p.isAI){<span class="pill">IA</span>} @if(p.inJail){<span class="pill">Prison</span>}</div>
+          <div class="p-money">{{p.money}} {{state().config.currency}}</div>
+        </div>
+        <div class="p-props muted">{{propsCount(p.id)}} biens</div>
+      </div>
+    }
+  </div>
+  <div class="panel">
+    <h3>Journal</h3>
+    <ul class="log">
+      @for (l of state().log.slice(0,10); track $index) {
+        <li [class]="l.kind || ''">{{l.text}}</li>
+      }
+    </ul>
+  </div>
+</div>
