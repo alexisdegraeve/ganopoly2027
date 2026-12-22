@@ -1,4 +1,4 @@
-import { Component, input, output, signal, effect, ElementRef, viewChild } from '@angular/core';
+import { Component, input, output, signal, effect, ElementRef, viewChild, AfterViewInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import type { GameState, Tile } from '../../models/game.models';
 import { DiceComponent } from '../dice/dice.component';
@@ -10,14 +10,17 @@ import { DiceComponent } from '../dice/dice.component';
   templateUrl: './board.component.html',
   styleUrl: './board.component.css'
 })
-export class BoardComponent {
+export class BoardComponent implements AfterViewInit, OnDestroy {
   state = input.required<GameState>();
   selected = input<Tile | null>(null);
   selectSpace = output<Tile>();
   hoverSpace = output<Tile | null>();
   viewport = viewChild<ElementRef<HTMLDivElement>>('viewport');
+  boardEl = viewChild<ElementRef<HTMLDivElement>>('boardEl');
   overview = signal(false);
+  transform = signal('translate(0px,0px) scale(1)');
   private lastPos = -1;
+  private ro?: ResizeObserver;
 
   constructor() {
     effect(() => {
@@ -25,31 +28,69 @@ export class BoardComponent {
       const p = s.players[s.current];
       if (!p) return;
       const pos = p.position;
-      if (pos !== this.lastPos) {
+      const ov = this.overview(); // track
+      if (pos !== this.lastPos || ov !== undefined) {
+        const changed = pos !== this.lastPos;
         this.lastPos = pos;
-        // scroll after render
-        setTimeout(() => this.centerOn(pos), 60);
+        setTimeout(() => this.updateCamera(changed), 50);
       }
     });
   }
 
-  centerOn(pos: number) {
-    if (this.overview()) return;
-    const vp = this.viewport()?.nativeElement;
-    if (!vp) return;
-    const el = vp.querySelector(`[data-tile="${pos}"]`) as HTMLElement | null;
-    if (!el) return;
-    const vr = vp.getBoundingClientRect();
-    const er = el.getBoundingClientRect();
-    const left = vp.scrollLeft + (er.left - vr.left) - (vr.width / 2) + (er.width / 2);
-    const top = vp.scrollTop + (er.top - vr.top) - (vr.height / 2) + (er.height / 2);
-    vp.scrollTo({ left: Math.max(0, left), top: Math.max(0, top), behavior: 'smooth' });
+  ngAfterViewInit() {
+    setTimeout(() => this.updateCamera(false), 0);
+    if (typeof ResizeObserver !== 'undefined') {
+      this.ro = new ResizeObserver(() => this.updateCamera(false));
+      const vp = this.viewport()?.nativeElement;
+      if (vp) this.ro.observe(vp);
+    }
   }
+  ngOnDestroy() { this.ro?.disconnect(); }
 
   toggleOverview() {
-    const next = !this.overview();
-    this.overview.set(next);
-    if (!next) setTimeout(() => this.centerOn(this.state().players[this.state().current].position), 50);
+    this.overview.set(!this.overview());
+    setTimeout(() => this.updateCamera(false), 30);
+  }
+
+  private updateCamera(animate: boolean) {
+    const vp = this.viewport()?.nativeElement;
+    const board = this.boardEl()?.nativeElement;
+    if (!vp || !board) return;
+    const s = this.state();
+    const pos = s.players[s.current]?.position ?? 0;
+
+    if (this.overview()) {
+      const bw = board.offsetWidth;
+      const bh = board.offsetHeight;
+      const vw = vp.clientWidth;
+      const vh = vp.clientHeight;
+      const scale = Math.min(vw / bw, vh / bh, 1) * 0.98;
+      const tx = (vw - bw * scale) / 2;
+      const ty = (vh - bh * scale) / 2;
+      this.transform.set(`translate(${tx}px, ${ty}px) scale(${scale})`);
+      return;
+    }
+
+    // camera follow mode
+    const scale = 1;
+    const tile = board.querySelector(`[data-tile="${pos}"]`) as HTMLElement | null;
+    const vw = vp.clientWidth;
+    const vh = vp.clientHeight;
+    const bw = board.offsetWidth;
+    const bh = board.offsetHeight;
+    let tx = 0; let ty = 0;
+    if (tile) {
+      const cx = tile.offsetLeft + tile.offsetWidth / 2;
+      const cy = tile.offsetTop + tile.offsetHeight / 2;
+      tx = vw / 2 - cx * scale;
+      ty = vh / 2 - cy * scale;
+    }
+    // clamp
+    const minX = Math.min(0, vw - bw * scale);
+    const minY = Math.min(0, vh - bh * scale);
+    tx = Math.max(minX, Math.min(0, tx));
+    ty = Math.max(minY, Math.min(0, ty));
+    this.transform.set(`translate(${tx}px, ${ty}px) scale(${scale})`);
   }
 
   gridPos(id: number) {

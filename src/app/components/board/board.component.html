@@ -1,10 +1,13 @@
 <div class="board-toolbar panel">
-  <span class="hint">🎯 Caméra sur le joueur actif</span>
-  <button class="small" [class.secondary]="!overview()" (click)="toggleOverview()">{{ overview() ? '🔍 Vue suivie' : '🗺️ Vue d’ensemble' }}</button>
+  <span class="mode-badge" [class.overview]="overview()">
+    <span class="mode-dot"></span>
+    {{ overview() ? 'Mode : Vue d’ensemble' : 'Mode : Caméra auto' }}
+  </span>
+  <button class="small" [class.secondary]="!overview()" (click)="toggleOverview()">{{ overview() ? '🎯 Revenir en suivi' : '🗺️ Vue d’ensemble' }}</button>
   <span class="muted small-note">Survole une case pour voir sa fiche.</span>
 </div>
-<div class="board-viewport" #viewport [class.overview]="overview()">
-  <div class="board" [class.overview-board]="overview()">
+<div class="board-viewport" #viewport>
+  <div class="board" #boardEl [style.transform]="transform()">
     @for (sp of state().board; track sp.id) {
       <div class="space" [attr.data-tile]="sp.id" [ngClass]="sp.type" [class.selected]="selected()?.id===sp.id" [class.active-pos]="playersOn(sp.id).length>0" [ngStyle]="spaceStyle(sp.id)"
            (click)="selectSpace.emit(sp)" (mouseenter)="hoverSpace.emit(sp)" (mouseleave)="hoverSpace.emit(null)">
