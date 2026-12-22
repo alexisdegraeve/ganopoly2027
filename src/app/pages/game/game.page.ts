@@ -22,6 +22,8 @@ export class GamePageComponent {
   tokens = ['🐘','🪷','🧇','🚋','🍟','👑'];
   tokenNames = ['Ganesh','Fleur de lotus','Gaufre','Tramway','Frite','Couronne'];
   selectedSpace = signal<Tile | null>(null);
+  hoveredSpace = signal<Tile | null>(null);
+  displayedSpace() { return this.hoveredSpace() || this.selectedSpace(); }
   private aiTimer: any = null;
 
   constructor(public engine: GameEngineService) {
@@ -68,6 +70,7 @@ export class GamePageComponent {
 
   onAction() { this.scheduleAI(); }
   selectSpace(t: Tile) { this.selectedSpace.set(t); }
+  onHover(t: Tile | null) { this.hoveredSpace.set(t); }
 
   goHome() { if(this.aiTimer) clearTimeout(this.aiTimer); this.engine.reset(); this.selectedSpace.set(null); }
   replay() {

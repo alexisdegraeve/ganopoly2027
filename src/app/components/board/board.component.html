@@ -1,14 +1,13 @@
 <div class="board-toolbar panel">
-  <span class="zoom-label">🔍 Loupe</span>
-  <button class="small secondary" (click)="zoomOut()">−</button>
-  <input type="range" min="0.6" max="1.8" step="0.1" [value]="zoom()" (input)="zoom.set(+$any($event.target).value)" />
-  <button class="small secondary" (click)="zoomIn()">+</button>
-  <button class="small secondary" (click)="resetZoom()">{{ (zoom()*100).toFixed(0) }}%</button>
+  <span class="hint">🎯 Caméra sur le joueur actif</span>
+  <button class="small" [class.secondary]="!overview()" (click)="toggleOverview()">{{ overview() ? '🔍 Vue suivie' : '🗺️ Vue d’ensemble' }}</button>
+  <span class="muted small-note">Survole une case pour voir sa fiche.</span>
 </div>
-<div class="board-viewport">
-  <div class="board" [style.zoom]="zoom()">
+<div class="board-viewport" #viewport [class.overview]="overview()">
+  <div class="board" [class.overview-board]="overview()">
     @for (sp of state().board; track sp.id) {
-      <div class="space" [ngClass]="sp.type" [class.selected]="selected()?.id===sp.id" [ngStyle]="spaceStyle(sp.id)" (click)="selectSpace.emit(sp)">
+      <div class="space" [attr.data-tile]="sp.id" [ngClass]="sp.type" [class.selected]="selected()?.id===sp.id" [class.active-pos]="playersOn(sp.id).length>0" [ngStyle]="spaceStyle(sp.id)"
+           (click)="selectSpace.emit(sp)" (mouseenter)="hoverSpace.emit(sp)" (mouseleave)="hoverSpace.emit(null)">
         <div class="band" [style.background]="groupColor(sp.group)"></div>
         <div class="sp-name">{{sp.name}}</div>
         @if (sp.price) { <div class="sp-price">{{sp.price}}{{state().config.currency}}</div> }

@@ -62,9 +62,9 @@
     <div class="layout">
       <app-player-hud [state]="engine.state()!" />
       <main class="board-wrap">
-        <app-board [state]="engine.state()!" [selected]="selectedSpace()" (selectSpace)="selectSpace($event)" />
+        <app-board [state]="engine.state()!" [selected]="selectedSpace()" (selectSpace)="selectSpace($event)" (hoverSpace)="onHover($event)" />
       </main>
-      <app-modals [state]="engine.state()!" [selected]="selectedSpace()" (action)="onAction()"></app-modals>
+      <app-modals [state]="engine.state()!" [selected]="displayedSpace()" (action)="onAction()"></app-modals>
     </div>
   </div>
 }

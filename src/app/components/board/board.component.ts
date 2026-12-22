@@ -1,4 +1,4 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, input, output, signal, effect, ElementRef, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import type { GameState, Tile } from '../../models/game.models';
 import { DiceComponent } from '../dice/dice.component';
@@ -14,10 +14,43 @@ export class BoardComponent {
   state = input.required<GameState>();
   selected = input<Tile | null>(null);
   selectSpace = output<Tile>();
-  zoom = signal(1);
-  zoomIn(){ this.zoom.set(Math.min(1.8, +(this.zoom()+0.1).toFixed(2))); }
-  zoomOut(){ this.zoom.set(Math.max(0.6, +(this.zoom()-0.1).toFixed(2))); }
-  resetZoom(){ this.zoom.set(1); }
+  hoverSpace = output<Tile | null>();
+  viewport = viewChild<ElementRef<HTMLDivElement>>('viewport');
+  overview = signal(false);
+  private lastPos = -1;
+
+  constructor() {
+    effect(() => {
+      const s = this.state();
+      const p = s.players[s.current];
+      if (!p) return;
+      const pos = p.position;
+      if (pos !== this.lastPos) {
+        this.lastPos = pos;
+        // scroll after render
+        setTimeout(() => this.centerOn(pos), 60);
+      }
+    });
+  }
+
+  centerOn(pos: number) {
+    if (this.overview()) return;
+    const vp = this.viewport()?.nativeElement;
+    if (!vp) return;
+    const el = vp.querySelector(`[data-tile="${pos}"]`) as HTMLElement | null;
+    if (!el) return;
+    const vr = vp.getBoundingClientRect();
+    const er = el.getBoundingClientRect();
+    const left = vp.scrollLeft + (er.left - vr.left) - (vr.width / 2) + (er.width / 2);
+    const top = vp.scrollTop + (er.top - vr.top) - (vr.height / 2) + (er.height / 2);
+    vp.scrollTo({ left: Math.max(0, left), top: Math.max(0, top), behavior: 'smooth' });
+  }
+
+  toggleOverview() {
+    const next = !this.overview();
+    this.overview.set(next);
+    if (!next) setTimeout(() => this.centerOn(this.state().players[this.state().current].position), 50);
+  }
 
   gridPos(id: number) {
     if (id <= 10) return { r: 11, c: 11 - id };
